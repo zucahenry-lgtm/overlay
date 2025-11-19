@@ -1,0 +1,124 @@
+
+Você disse:
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Overlay</title>
+
+  <style>
+    :root{
+      --width:1920px; --height:1080px;
+      --accent:#2b9cff; --bg:transparent; --text:#ffffff;
+      --widget-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      --glass: rgba(0,0,0,0.35);
+    }
+    html,body{height:100%;margin:0;background:transparent;}
+    .overlay{
+      width:var(--width); height:var(--height); position:relative; overflow:hidden;
+      font-family: Inter, system-ui, Arial, sans-serif; color:var(--text);
+    }
+
+    /* LEFT CHAT */
+    .chat{
+      position:absolute; left:18px; bottom:18px;
+      width:320px; max-height:740px; display:flex; flex-direction:column;
+      gap:8px; padding:10px; pointer-events:none;
+    }
+    .chat .bubble{
+      background:var(--glass); padding:8px 10px; border-radius:8px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.35);
+      font-size:13px; color:#eaeaea;
+    }
+
+    /* TOP RIGHT */
+    .top-right{
+      position:absolute; right:18px; top:18px;
+      display:flex; flex-direction:column; gap:10px; align-items:flex-end;
+    }
+    .widget{
+      background:rgba(0,0,0,0.45);
+      padding:8px 12px; border-radius:10px;
+      box-shadow:var(--widget-shadow); display:flex; gap:8px; align-items:center
+    }
+    .widget .big{font-size:20px; font-weight:700}
+    .widget .small{font-size:12px; opacity:0.9}
+
+    /* BOTTOM RIGHT EMOJI */
+    .bottom-right{
+      position:absolute; right:18px; bottom:18px;
+    }
+    .emoji{
+      width:84px; height:84px; border-radius:16px;
+      background:rgba(255,255,255,0.03);
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:var(--widget-shadow);
+    }
+    .emoji img{width:72px;height:72px;object-fit:contain}
+  </style>
+</head>
+
+<body>
+  <div class="overlay" id="overlay">
+
+    <!-- CHAT -->
+    <div class="chat" id="chat">
+      <div class="bubble">@viewer: bem-vindo</div>
+      <div class="bubble">@chat: tudo pronto!</div>
+    </div>
+
+    <!-- TOP RIGHT WIDGETS -->
+    <div class="top-right">
+
+      <div class="widget" id="weatherWidget">
+        <div style="display:flex;flex-direction:column;align-items:flex-end">
+          <div class="big" id="temp">Clima: Rotterdam</div>
+          <div class="small" id="weatherText">Rotterdam</div>
+        </div>
+      </div>
+
+      <div class="widget" id="speedWidget">
+        <div style="display:flex;flex-direction:column;align-items:flex-end">
+          <div class="big" id="speed">0 km</div>
+          <div class="small">Km percorrida</div>
+        </div>
+      </div>
+
+      <div class="widget" id="datetimeWidget">
+        <div style="display:flex;flex-direction:column;align-items:flex-end">
+          <div class="small" id="date">Holanda / Rotterdam</div>
+          <div class="small" id="time">00:00:00</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- EMOJI -->
+    <div class="bottom-right">
+      <div class="emoji"><img id="emojiImg" src="" alt="emoji"></div>
+    </div>
+
+  </div>
+
+  <script>
+    // Clock (Holanda / Rotterdam local time)
+    function updateClock(){
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2,'0');
+      const mm = String(now.getMinutes()).padStart(2,'0');
+      const ss = String(now.getSeconds()).padStart(2,'0');
+      document.getElementById('time').textContent = ${hh}:${mm}:${ss};
+    }
+    setInterval(updateClock,1000);
+    updateClock();
+
+    // Speed simulation (keep 0 unless you want to simulate)
+    let speed = 0;
+    setInterval(()=>{
+      document.getElementById('speed').textContent = speed + ' km';
+    },500);
+  </script>
+
+</body>
+</html>
